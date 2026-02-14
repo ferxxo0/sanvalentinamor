@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi San Valentín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --pink-light: #ffe6ea;
+            --pink-dark: #ff8fa3;
+            --red-love: #c92a2a;
+            --paper: #fffdf9;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pink-light);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Evitar scroll hasta que sea necesario */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px; /* Tamaño tipo móvil */
+            height: 100%;
+            position: relative;
+            background-color: var(--paper);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Ocultar secciones por defecto */
+        .section {
+            display: none;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .section.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PANTALLA 1: EL SOBRE --- */
+        .envelope-container {
+            cursor: pointer;
+        }
+        .envelope {
+            font-size: 100px;
+            color: var(--pink-dark);
+            transition: transform 0.3s;
+        }
+        .envelope:hover {
+            transform: scale(1.1);
+        }
+        .note {
+            background: #fff;
+            padding: 15px;
+            border: 1px dashed var(--pink-dark);
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+        }
+
+        /* --- ESTILO REVISTA (Headers y Textos) --- */
+        .magazine-header {
+            border-bottom: 2px solid var(--red-love);
+            border-top: 2px solid var(--red-love);
+            padding: 10px 0;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        .date { font-size: 0.7rem; text-transform: uppercase; color: #666; display: flex; justify-content: space-between; }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--red-love);
+            font-size: 2.5rem;
+            line-height: 1;
+            margin: 10px 0;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #444;
+        }
+
+        .text-body {
+            font-size: 0.9rem;
+            text-align: justify;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* --- BOTONES DE NAVEGACIÓN --- */
+        .nav-buttons {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding-bottom: 20px;
+        }
+        .btn {
+            background: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        .btn:hover { background: var(--red-love); }
+
+        /* --- PANTALLA 3: RAZONES --- */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+            margin-top: 20px;
+        }
+        .reason-card {
+            background: var(--pink-light);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            position: relative;
+        }
+        .reason-card span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--red-love);
+            font-weight: bold;
+            display: block;
+        }
+
+        /* --- PANTALLA 4: PREGUNTA FINAL --- */
+        .big-question {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--red-love);
+            margin: 30px 0;
+        }
+        .yes-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+        .btn-yes {
+            background: var(--red-love);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem; 
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-yes:hover { transform: scale(1.05); }
+
+        /* --- PANTALLA 5: FINAL --- */
+        .lockets {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .locket {
+            width: 60px;
+            height: 60px;
+            background: gold;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
+            border: 2px solid #d4af37;
+        }
+        .heart-icon {
+            font-size: 4rem;
+            color: var(--red-love);
+            animation: beat 1s infinite;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="section active" id="p1">
+            <div class="note">
+                Te tengo una sorpresa mi niña.<br>
+                Para saber que es da un click sobre el corazón sii te prometo que no te arrepentirás.
+            </div>
+            <div class="envelope-container" onclick="abrirSobre()">
+                <div class="envelope">💌</div>
+            </div>
+            <div style="margin-top: 20px; font-size: 0.8rem; color: #888;">De: Tu servidor jajajj <br> Para: la el amor de mi vida</div>
+        </div>
+
+        <div class="section" id="p2">
+            <div class="magazine-header">
+                <div class="date">
+                    <span>Edición Especial</span>
+                    <span>14 Feb 2026</span>
+                </div>
+                <h1>VALENTINE EDITION</h1>
+                <div class="date">
+                    <span>Me gustas mucho</span>
+                    <span>Juntos por siempre</span>
+                </div>
+            </div>
+            
+            <h2>Will you be my Valentine?</h2>
+            <p style="font-size: 0.8rem; color: #666; margin-top: -10px;">Exclusiva para la persona más especial de todas</p>
+            
+            <div class="text-body">
+                <b>Nota de amor.</b> Después de que el mundo hiciera su magia y nuestros caminos se cruzaran, quedó claro algo: quiero pasar este 14 de febrero sabiendo que te tengo conmigo, pero no solo este 14, quiero pasar el resto de mi tiempo junto a ti mi amor. Mi corazón sabe que eres la indicada por algo es que te eligio solo a ti despues de tanto, y no pienso dejarte o perderte nunca, y es por eso que quiero que sepas lo mucho que significas y lo mucho que te agradezco por todo mi niña.
+            </div>
+
+            <div class="nav-buttons">
+                <div></div> <button class="btn" onclick="nextPage(3)">Pág. Siguiente &rarr;</button>
+            </div>
+        </div>
+
+        <div class="section" id="p3">
+            <h1>03 Poemas para la niña mas hermosa de todas</h1>
+            <h2>No son poemas originales mios pero son 3 poemas los cuales expresan lo mucho que te amo</h2>
+            
+            <div class="reasons-grid">
+                
+                <div class="reason-card"><span>Hagamos un trato</span>Compañera
+usted sabe
+puede contar
+conmigo
+no hasta dos
+o hasta diez
+sino contar
+conmigo;
+
+si alguna vez
+advierte
+que la miro a los ojos
+y una veta de amor
+reconoce en los míos
+no alerte sus fusiles
+ni piense qué delirio
+a pesar de la veta
+o tal vez porque existe
+usted puede contar
+conmigo;
+
+si otras veces
+me encuentra
+huraño sin motivo
+no piense qué flojera
+igual puede contar
+conmigo;
+
+pero hagamos un trato
+yo quisiera contar
+con usted;
+
+es tan lindo
+saber que usted existe
+uno se siente vivo
+y cuando digo esto
+quiero decir contar
+aunque sea hasta dos
+aunque sea hasta cinco
+no ya para que acuda
+presurosa en mi auxilio
+sino para saber
+a ciencia cierta
+que usted sabe que puede
+contar conmigo.</div>
+                <div class="reason-card"><span>Lo que necesito de ti</span>No sabes cómo necesito tu voz;
+necesito tus miradas
+aquellas palabras que siempre me llenaban,
+necesito tu paz interior;
+necesito la luz de tus labios
+¡Ya no puedo... seguir así!
+...Ya... No puedo
+mi mente no quiere pensar
+no puede pensar nada más que en ti.
+Necesito la flor de tus manos
+aquella paciencia de todos tus actos
+con aquella justicia que me inspiras
+para lo que siempre fue mi espina
+mi fuente de vida se ha secado
+con la fuerza del olvido...
+me estoy quemando;
+aquello que necesito ya lo he encontrado
+pero aún ¡Te sigo extrañando!</div>
+                <div class="reason-card" style="grid-column: span 2;"><span>Te quiero sin mirar atrás</span>Te quiero mansamente, entre las sombras de las falsas ilusiones.
+
+Te quiero como para leerte cada noche, como mi libro favorito quiero leerte, línea tras línea, letra por letra, espacio por espacio.
+
+Te quiero para tomarte de la mano bajo el firmamento y mostrarte los te amo escondidos entre las estrellas.
+
+Te quiero sobre las hojas de otoño, hablando de nada pero a la vez de todo y, en un arranque de locura, beber tus lágrimas mientras desfallezco en tus labios.
+
+Te quiero para buscarte entre las frases no dichas, entre los pensamientos enterrados, entre las maneras complicadas quiero encontrarte y después no dejarte.
+
+Te quiero como para llevarte a mis lugares favoritos y contarte que es ahí donde me siento a buscarte en la niebla de miradas que no son tuyas, pero aún así te busco.
+
+Te quiero para volvernos locos de risa, ebrios de nada y pasear sin prisa por las calles, eso sí, tomados de la mano, mejor dicho, del corazón.
+
+Te quiero como para sanarte, y sanarme, y sanemos juntos, para remplazar la heridas por sonrisas y las lágrimas por miradas, en donde podremos decir más que en las palabras.
+
+Te quiero por las noches en las que faltas, te quiero como para escuchar tu risa toda la noche y dormir en tu pecho, sin sombras ni fantasmas, te quiero como para no soltarte jamás.
+
+Te quiero como se quiere a ciertos amores, a la antigua, con el alma y sin mirar atrás.</div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="nextPage(2)">&larr; Pág. Anterior</button>
+                <button class="btn" onclick="nextPage(4)">Pág. Siguiente &rarr;</button>
+            </div>
+        </div>
+
+        <div class="section" id="p4">
+            <h1>La Gran Pregunta</h1>
+            <p class="text-body" style="text-align: center;">
+                Después de analizar los hechos, recopilar datos y comprobar la química innegable que hay entre nosotros mis amor...<br><br>
+                Así que ahora si... con el corazón en la mano:
+            </p>
+            
+            <div class="big-question">¿Quieres ser mi San Valentín?</div>
+
+            <div class="yes-buttons">
+                <button class="btn-yes" onclick="nextPage(5)">OBVIO, LO ESTABA ESPERANDO</button>
+                <button class="btn-yes" onclick="nextPage(5)">SI! POR SUPUESTOOO</button>
+            </div>
+        </div>
+
+        <div class="section" id="p5">
+            <h1>Confirmado Oficialmente:</h1>
+            <div class="heart-icon">❤️</div>
+            <h2 style="margin: 20px 0;">Eres mi San Valentín mi niña hermosa</h2>
+            
+            <div class="lockets">
+                <div class="locket">F</div>
+                <div class="locket">B</div>
+            </div>
+
+            <p style="margin-top: 30px; font-size: 0.9rem;">
+                Gracias por decir que sí.<br>
+                Prepárate para tener una vida llena de sorpresas, sonrisas inevitables y recuerdos que se van a quedar por siempre amor.
+            </p>
+        </div>
+
+    </div>
+<audio id="musicaFondo" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+</audio>
+
+<div class="music-control" onclick="toggleMusic()">
+    🎵
+</div>
+    <script>
+    const audio = document.getElementById("musicaFondo");
+
+    // Función especial para el sobre: inicia música y cambia página
+    function abrirSobre() {
+        // Intentar reproducir música
+        audio.volume = 0.5; // Volumen al 50%
+        audio.play().catch(error => {
+            console.log("El navegador bloqueó el autoplay, se requiere interacción extra.");
+        });
+        
+        nextPage(2);
+    }
+
+    function nextPage(pageNumber) {
+        // Ocultar todas las secciones
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(sec => sec.classList.remove('active'));
+        
+        // Mostrar la seleccionada
+        const nextSection = document.getElementById('p' + pageNumber);
+        if (nextSection) {
+            nextSection.classList.add('active');
+        }
+    }
+
+    // Función para el botón flotante de música
+    function toggleMusic() {
+        if (audio.paused) {
+            audio.play();
+            document.querySelector('.music-control').style.animationPlayState = 'running';
+            document.querySelector('.music-control').style.opacity = '1';
+        } else {
+            audio.pause();
+            document.querySelector('.music-control').style.animationPlayState = 'paused';
+            document.querySelector('.music-control').style.opacity = '0.5';
+        }
+    }
+</script>
+</body>
+</html>
